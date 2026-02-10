@@ -1,0 +1,81 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: "Work Sans", sans-serif;
+  background: radial-gradient(circle at top, rgba(208, 212, 202, 0.6), transparent 55%),
+    linear-gradient(135deg, #f9f6ef 0%, #f1ece2 100%);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Newsreader", serif;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  backdrop-filter: blur(12px);
+}
+
+.card-border {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+@layer base {
+  input:not([type]),
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="date"],
+  input[type="number"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="time"],
+  select,
+  textarea {
+    @apply w-full rounded-xl border border-slate-200 px-4 py-2 text-sm bg-white/90 text-ink;
+    @apply focus:outline-none focus:ring-2 focus:ring-ink/20 focus:border-ink/30;
+  }
+
+  button {
+    @apply transition;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-slate-900 shadow-soft;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-ink border border-slate-200 hover:bg-slate-50;
+  }
+
+  .btn-outline {
+    @apply border border-slate-200 text-slate-600 hover:text-ink hover:border-slate-300;
+  }
+
+  .btn-muted {
+    @apply text-slate-500 hover:text-ink;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold bg-slate-100 text-slate-600;
+  }
+}
